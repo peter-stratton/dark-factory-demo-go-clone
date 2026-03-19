@@ -1,0 +1,61 @@
+# godark.yaml — Configuration for godark
+repo: "peter-stratton/dark-factory-demo-go-clone"              # GitHub repository (owner/repo)
+
+# Merge behavior — two-tier config:
+#   feature: controls how feature PRs are merged after both reviewers approve
+#     none     — label PR awaiting-human-review (default, safest)
+#     low_risk — auto-merge small/safe PRs, label others for human review
+#     all      — auto-merge everything
+#   rollup: controls rollup PR behavior (only relevant when base_branch ≠ default_branch)
+#     none   — godark stops after feature PRs; human opens and merges rollup PR
+#     manual — godark opens rollup PR; human reviews and merges
+#     auto   — godark opens and merges rollup PR
+auto_merge:
+  feature: none
+  rollup: none
+
+# Runtime toolchain (auto-detected — verify for your project)
+runtime:
+  name: go
+  version: "1.25.0"
+
+# Build, test, format, and lint commands (auto-detected — verify for your project)
+build_command: "go build ./..."
+test_command: "go test ./..."
+format_command: "gofmt -l -d ."
+lint_command: "go vet ./..."
+
+# Paths (defaults shown — override to customize)
+# roadmap_path: docs/ROADMAP.md
+# planning_dir: docs/planning/
+# scenario_dir: tests/scenarios/
+
+# Patch coverage enforcement (optional)
+# When set, the verify step computes patch coverage after tests pass and fails
+# if the percentage of covered changed lines is below patch_target.
+# coverage:
+#   patch_target: 80          # 1-100, percentage of changed lines that must be covered
+#   test_command: ""           # optional override (must write -coverprofile=/tmp/cov.out)
+
+# Prompt templates
+prompts:
+  implementer: prompts/implementer.txt
+  implementer_retry: prompts/implementer_retry.txt
+  reviewer: prompts/reviewer.txt
+
+# Default branch of the repository (auto-detected from GitHub if omitted)
+# default_branch: main
+
+# Docker Compose integration (optional)
+# When set, godark manages compose services alongside the sandbox.
+# docker_compose:
+#   file: docker-compose.test.yml     # path to compose file (required)
+#   project_name: ""                  # optional prefix (auto-generated if empty)
+#   services:                         # optional: describe services for agent context
+#     - name: postgres
+#       description: "PostgreSQL 16 test database on port 5432"
+#     - name: redis
+#       description: "Redis 7 cache on port 6379"
+
+# Agent timeout (Go duration format: "30m", "1h", etc.)
+# agent_timeout: "30m"
