@@ -140,6 +140,18 @@ func TestGetBookmarkNotFound(t *testing.T) {
 	}
 }
 
+func TestDeleteBookmarkNotFound(t *testing.T) {
+	_, handler := setupTestServer()
+
+	req := httptest.NewRequest("DELETE", "/bookmarks/nonexistent", nil)
+	w := httptest.NewRecorder()
+	handler.ServeHTTP(w, req)
+
+	if w.Code != http.StatusNotFound {
+		t.Fatalf("expected status 404, got %d", w.Code)
+	}
+}
+
 func TestDeleteBookmark(t *testing.T) {
 	_, handler := setupTestServer()
 
